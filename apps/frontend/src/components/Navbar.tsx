@@ -67,19 +67,21 @@ export default function Navbar() {
           {isAuthenticated && user ? (
             <>
               <div className="hidden sm:flex items-center gap-2">
-                {user.avatar ? (
-                  <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full object-cover" />
-                ) : (
-                  <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                    style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' }}
-                  >
-                    {user.name.charAt(0).toUpperCase()}
-                  </div>
-                )}
-                <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
-                  {user.name.split(' ')[0]}
-                </span>
+                <Link href="/profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                  {user.avatar ? (
+                    <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full object-cover" />
+                  ) : (
+                    <div
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white"
+                      style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' }}
+                    >
+                      {user.name.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                  <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                    {user.name.split(' ')[0]}
+                  </span>
+                </Link>
               </div>
               <button
                 id="logout-btn"
